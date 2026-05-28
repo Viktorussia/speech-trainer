@@ -1143,3 +1143,43 @@ p {
   height: 76px;
   object-fit: contain;
 }
+
+/* ===== LEVEL 2 MOBILE FIX ===== */
+
+@media (max-width: 768px) {
+  .level-two .match-layout {
+    display: block;
+  }
+
+  .level-two .left-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .level-two .match-btn {
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 10px 8px;
+    font-size: 15px;
+    line-height: 1.15;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .level-two .right-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .level-two .match-btn {
+    font-size: 14px;
+    min-height: 50px;
+  }
+}
