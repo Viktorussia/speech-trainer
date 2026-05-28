@@ -1085,11 +1085,11 @@ p {
 
 /* ===== LEVEL 1 COMPACT DESKTOP FIX ===== */
 
-.game {
+.level-one {
   max-width: 900px;
 }
 
-.match-layout {
+.level-one .match-layout {
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -1097,33 +1097,38 @@ p {
   margin-top: 24px;
 }
 
-.left-column {
+.level-one .left-column {
   display: grid;
   grid-template-columns: repeat(1, 110px);
   gap: 12px;
 }
 
-.match-btn {
+.level-one .match-btn {
   width: 110px;
   height: 42px;
   border-radius: 14px;
   font-size: 14px;
 }
 
-.right-column {
+.level-one .match-btn.matched {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.level-one .right-column {
   display: grid;
   grid-template-columns: repeat(2, 95px);
   gap: 14px 18px;
 }
 
-.word-card {
+.level-one .word-card {
   width: 95px;
   height: 95px;
   border-radius: 18px;
   padding: 6px;
 }
 
-.word-card img {
+.level-one .word-card img {
   width: 76px;
   height: 76px;
   object-fit: contain;

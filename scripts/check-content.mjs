@@ -3,8 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const appPath = path.join(rootDir, "src", "App.jsx");
-const source = readFileSync(appPath, "utf8");
+const contentPath = path.join(rootDir, "src", "content.js");
+const source = readFileSync(contentPath, "utf8");
 
 const errors = [];
 const warnings = [];
@@ -44,8 +44,9 @@ function listFiles(dirPath, extensions) {
 }
 
 function findBalancedArray(text, constName) {
-  const marker = `const ${constName} =`;
-  const markerIndex = text.indexOf(marker);
+  const markerPattern = new RegExp(`(?:export\\s+)?const\\s+${constName}\\s*=`);
+  const markerMatch = markerPattern.exec(text);
+  const markerIndex = markerMatch?.index ?? -1;
   if (markerIndex === -1) {
     reportError(`Не найден массив ${constName}.`);
     return "";
@@ -279,12 +280,12 @@ for (const category of categories) {
 }
 
 const importedAssetPaths = new Set(importsByPath.keys());
-const imageFiles = listFiles(path.join(rootDir, "src", "assets"), [".png"]);
+const imageFiles = listFiles(path.join(rootDir, "src", "assets"), [".png", ".webp"]);
 const audioFiles = listFiles(path.join(rootDir, "src", "assets", "audio"), [".mp3"]);
 
 for (const filePath of [...imageFiles, ...audioFiles]) {
   if (!importedAssetPaths.has(filePath)) {
-    reportWarning(`Файл не используется в App.jsx: ${filePath}.`);
+    reportWarning(`Файл не используется в src/content.js: ${filePath}.`);
   }
 }
 
