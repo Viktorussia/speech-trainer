@@ -507,6 +507,16 @@ p {
   pointer-events: none;
 }
 
+.match-btn.sound-matched {
+  background: #dcfce7 !important;
+  border-color: #00d447 !important;
+  color: #166534 !important;
+  box-shadow: 0 0 0 5px rgba(0, 212, 71, 0.2);
+  cursor: pointer;
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .word-card.matched {
   background: #ffffff !important;
   border-color: #00d447 !important;
@@ -1110,7 +1120,7 @@ p {
   font-size: 14px;
 }
 
-.level-one .match-btn.matched {
+.level-one .match-btn.sound-matched {
   cursor: pointer;
   pointer-events: auto;
 }

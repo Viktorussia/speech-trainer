@@ -431,10 +431,11 @@ export default function App() {
               {exerciseWords.map((item) => (
                 <button
                   key={item.id}
+                  type="button"
                   aria-label={`Прослушать слово ${item.word}`}
                   className={
                     matchedIds.includes(item.id)
-                      ? "match-btn matched"
+                      ? "match-btn sound-matched"
                       : activeWord?.id === item.id
                         ? "match-btn active"
                         : "match-btn"
