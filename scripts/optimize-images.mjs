@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync, unlinkSync } from "node:fs";
+import { existsSync, readdirSync, renameSync, statSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -59,3 +59,36 @@ console.log(
   `Optimized ${pngFiles.length} PNG files: ${toPosix(path.relative(rootDir, assetsDir))} ` +
     `${Math.round(totalBefore / 1024)} KB -> ${Math.round(totalAfter / 1024)} KB (${percent}% saved).`
 );
+
+const faviconPath = path.join(rootDir, "public", "favicon.png");
+
+if (existsSync(faviconPath)) {
+  const faviconBefore = statSync(faviconPath).size;
+
+  if (faviconBefore > 100 * 1024) {
+    const optimizedFaviconPath = path.join(rootDir, "public", "favicon.optimized.png");
+
+    await sharp(faviconPath)
+      .resize({
+        width: 512,
+        height: 512,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .png({ compressionLevel: 9, palette: true, quality: 90 })
+      .toFile(optimizedFaviconPath);
+
+    unlinkSync(faviconPath);
+    renameSync(optimizedFaviconPath, faviconPath);
+
+    const faviconAfter = statSync(faviconPath).size;
+    const faviconPercent = Math.round(((faviconBefore - faviconAfter) / faviconBefore) * 100);
+
+    console.log(
+      `Optimized public/favicon.png: ${Math.round(faviconBefore / 1024)} KB -> ` +
+        `${Math.round(faviconAfter / 1024)} KB (${faviconPercent}% saved).`
+    );
+  } else {
+    console.log(`Skipped public/favicon.png: already optimized (${Math.round(faviconBefore / 1024)} KB).`);
+  }
+}

@@ -17,7 +17,7 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -27,26 +27,6 @@
 
   @media (max-width: 1024px) {
     font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #682f6a;
-    --bg: #e0e2ed;
-    --border: #2e303a;
-    --code-bg: #303981;
-    --accent: #c084fc;
-    --accent-bg: rgba(133, 40, 225, 0.886);
-    --accent-border: rgba(23, 153, 192, 0.5);
-    --social-bg: rgba(195, 199, 235, 0.5);
-    --shadow:
-      rgba(185, 186, 156, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
   }
 }
 

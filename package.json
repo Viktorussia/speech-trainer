@@ -1,13 +1,16 @@
 {
   "name": "aphasia-trainer",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Интерактивный тренажёр для регулярной речевой практики",
+  "homepage": "https://speech-trainer-tau.vercel.app/",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "check:content": "node scripts/check-content.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
+    "portfolio:assets": "node scripts/create-portfolio-assets.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

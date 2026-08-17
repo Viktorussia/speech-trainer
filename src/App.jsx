@@ -315,14 +315,61 @@ export default function App() {
             {categories.map((category) => (
               <button
                 key={category.id}
+                type="button"
                 className="category-card"
                 onClick={() => chooseCategory(category)}
               >
-                <img src={category.icon} alt={category.name} className="category-icon" />
+                <img src={category.icon} alt="" aria-hidden="true" className="category-icon" />
                 <span>{category.name}</span>
               </button>
             ))}
           </div>
+
+          <section className="training-overview" aria-labelledby="training-overview-title">
+            <div className="training-overview-header">
+              <span className="section-kicker">Как проходит тренировка</span>
+              <h2 id="training-overview-title">Три уровня — от узнавания к самостоятельному ответу</h2>
+              <p>
+                Выберите знакомую тему и выполняйте задания в удобном темпе. Каждый режим
+                по-разному связывает звучание, написание и изображение слова.
+              </p>
+            </div>
+
+            <dl className="training-stats" aria-label="Содержание тренажёра">
+              <div>
+                <dt>8</dt>
+                <dd>тематических категорий</dd>
+              </div>
+              <div>
+                <dt>80</dt>
+                <dd>слов с изображениями</dd>
+              </div>
+              <div>
+                <dt>3</dt>
+                <dd>режима упражнений</dd>
+              </div>
+            </dl>
+
+            <div className="training-steps">
+              <article className="training-step-card">
+                <span className="training-step-number" aria-hidden="true">01</span>
+                <h3>Слушай и выбирай</h3>
+                <p>Прослушайте слово и найдите соответствующее изображение.</p>
+              </article>
+
+              <article className="training-step-card">
+                <span className="training-step-number" aria-hidden="true">02</span>
+                <h3>Слово и картинка</h3>
+                <p>Соотнесите написанное слово с подходящим изображением.</p>
+              </article>
+
+              <article className="training-step-card">
+                <span className="training-step-number" aria-hidden="true">03</span>
+                <h3>Собери слово</h3>
+                <p>Восстановите слово по картинке из предложенного набора букв.</p>
+              </article>
+            </div>
+          </section>
 
           <section className="about" aria-labelledby="about-title">
             <div className="about-header">
@@ -339,7 +386,7 @@ export default function App() {
                 <span className="about-card-label">Логопедическая часть</span>
                 <h3>Речевой материал</h3>
                 <p>Подбор категорий, слов и структуры упражнений для тренировки называния.</p>
-                <strong>Соколова Алина Сергеевна - Логопед</strong>
+                <strong>Соколова Алина Сергеевна — логопед</strong>
               </article>
 
               <article className="about-card">
@@ -349,10 +396,20 @@ export default function App() {
                   Разработка понятной навигации, интерактивных уровней и визуальной обратной
                   связи.
                 </p>
-                <strong>Виктор Нагорный - Разработчик веб-приложений и цифровых сервисов</strong>
+                <strong>Виктор Нагорный — разработчик веб-приложений и цифровых сервисов</strong>
               </article>
             </div>
           </section>
+
+          <footer className="site-footer">
+            <p className="site-footer-note">
+              Образовательный проект. Не является медицинским изделием и не заменяет
+              консультацию специалиста.
+            </p>
+            <p>
+              Речевой материал — Соколова Алина Сергеевна · Разработка — Виктор Нагорный
+            </p>
+          </footer>
         </>
       )}
 
@@ -365,7 +422,8 @@ export default function App() {
           <div className="category-header">
             <img
               src={selectedCategory.icon}
-              alt={selectedCategory.name}
+              alt=""
+              aria-hidden="true"
               className="selected-category-icon"
             />
 

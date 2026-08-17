@@ -10,6 +10,11 @@ body {
   overflow-x: hidden;
 }
 
+button:focus-visible {
+  outline: 4px solid rgba(37, 99, 235, 0.34);
+  outline-offset: 4px;
+}
+
 .app {
   width: 100%;
   min-height: 100svh;
@@ -84,16 +89,11 @@ h1 {
   max-width: 720px;
   margin: clamp(28px, 4vw, 46px) auto 0;
   padding: 14px 18px;
-  position: sticky;
-  top: 12px;
-  z-index: 10;
   text-align: center;
-  background: rgba(255, 255, 255, 0.92);
+  background: #ffffff;
   border: 1px solid rgba(229, 239, 255, 0.9);
   border-radius: 24px;
   box-shadow: 0 14px 34px rgba(37, 99, 235, 0.1);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 
 .category-intro h2 {
@@ -126,7 +126,7 @@ h2 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(18px, 2.8vw, 34px);
   width: min(100%, 1120px);
-  margin: clamp(72px, 8vw, 104px) auto 0;
+  margin: clamp(38px, 5vw, 64px) auto 0;
   perspective: 1100px;
 }
 
@@ -584,6 +584,7 @@ p {
   color: #37589d;
 }
 
+.training-overview,
 .about {
   width: min(100%, 1050px);
   margin: clamp(44px, 6vw, 72px) auto 0;
@@ -592,12 +593,14 @@ p {
   text-align: left;
 }
 
+.training-overview-header,
 .about-header {
   max-width: 760px;
   margin: 0 auto 26px;
   text-align: center;
 }
 
+.section-kicker,
 .about-kicker {
   display: inline-flex;
   margin-bottom: 10px;
@@ -606,6 +609,7 @@ p {
   font-weight: 850;
 }
 
+.training-overview h2,
 .about h2 {
   margin: 0;
   padding: 0;
@@ -615,6 +619,7 @@ p {
   line-height: 1.18;
 }
 
+.training-overview-header p,
 .about-header p {
   max-width: 660px;
   margin: 12px auto 0;
@@ -622,6 +627,93 @@ p {
   font-size: 17px;
   font-weight: 600;
   line-height: 1.5;
+}
+
+.training-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+
+.training-stats div {
+  padding: 18px;
+  border: 1px solid rgba(191, 219, 254, 0.9);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f8fbff, #ffffff);
+  text-align: center;
+}
+
+.training-stats dt {
+  color: #2563eb;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.training-stats dd {
+  margin: 8px 0 0;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.training-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.training-step-card {
+  position: relative;
+  min-height: 190px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid #e5efff;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.08);
+}
+
+.training-step-number {
+  display: inline-flex;
+  margin-bottom: 22px;
+  color: #00a938;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.training-step-card h3 {
+  margin: 0 0 10px;
+  color: #34216f;
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.training-step-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.about-header {
+  margin-bottom: 26px;
+}
+
+.about-kicker {
+  margin-bottom: 10px;
+}
+
+.about h2 {
+  font-size: clamp(23px, 3vw, 30px);
+}
+
+.about-header p {
+  margin-top: 12px;
 }
 
 .about-grid {
@@ -670,6 +762,28 @@ p {
   margin-top: 18px;
   color: #2563eb;
   font-size: 14px;
+}
+
+.site-footer {
+  width: min(100%, 1050px);
+  margin: clamp(40px, 6vw, 68px) auto 0;
+  padding: 24px 16px 6px;
+  border-top: 1px solid #e5efff;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer-note {
+  margin-bottom: 8px !important;
+  color: #475569;
+  font-weight: 750;
 }
 
 .category-screen {
@@ -798,7 +912,6 @@ p {
   .category-intro {
     margin-top: 28px;
     padding: 12px 14px;
-    top: 8px;
     border-radius: 20px;
   }
 
@@ -823,7 +936,7 @@ p {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
     max-width: 420px;
-    margin: 76px auto 0;
+    margin: 36px auto 0;
   }
 
   .category-card {
@@ -845,9 +958,39 @@ p {
     transform: translateY(-8px) scale(1.06);
   }
 
+  .training-overview,
   .about {
     margin-top: 28px;
     padding-top: 28px;
+  }
+
+  .training-stats,
+  .training-steps {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .training-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .training-stats div {
+    padding: 14px 8px;
+    border-radius: 18px;
+  }
+
+  .training-stats dd {
+    font-size: 12px;
+  }
+
+  .training-step-card {
+    min-height: 0;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .training-step-number {
+    margin-bottom: 12px;
   }
 
   .about-grid {
@@ -855,10 +998,12 @@ p {
     gap: 14px;
   }
 
+  .training-overview h2,
   .about h2 {
     font-size: 23px;
   }
 
+  .training-overview-header p,
   .about-header p {
     font-size: 15px;
   }
@@ -976,14 +1121,10 @@ p {
     font-size: 22px;
   }
 
-  .category-intro {
-    top: 6px;
-  }
-
   .categories {
     gap: 12px;
     width: 100%;
-    margin-top: 68px;
+    margin-top: 32px;
   }
 
   .category-card {
@@ -1052,6 +1193,22 @@ p {
 
   .about-card {
     padding: 16px;
+  }
+
+  .training-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .training-stats div {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: center;
+    text-align: left;
+  }
+
+  .training-stats dd {
+    margin: 0;
+    font-size: 13px;
   }
 }
 
